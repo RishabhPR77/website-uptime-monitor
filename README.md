@@ -2,6 +2,8 @@
 
 **Detect downtime. Alert instantly.**
 
+[Open live UptimeGuard](https://uptimeguard-supportpilot.embarko.app/) · Sign in with your UptimeGuard account.
+
 UptimeGuard is a self-hosted monitoring platform for developers and infrastructure teams. It periodically checks websites, APIs, TLS certificates, and scheduled jobs, records their history, and opens incidents when services breach configured thresholds. The worker keeps checking while the dashboard is closed.
 
 ![UptimeGuard overview with simulated service history](docs/screenshots/overview.png)
