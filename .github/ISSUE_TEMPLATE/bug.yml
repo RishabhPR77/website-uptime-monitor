@@ -1,0 +1,14 @@
+name: Bug report
+description: Report a reproducible issue
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps and expected behavior
+      description: Remove credentials, monitor URLs and heartbeat tokens.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: UptimeGuard version and deployment environment

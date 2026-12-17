@@ -1,0 +1,1 @@
+{"name":"Production API","kind":"api","url":"https://api.example.com/health","method":"GET","expected_codes":[200],"interval":60,"timeout":10,"failure_threshold":3,"recovery_threshold":2}
