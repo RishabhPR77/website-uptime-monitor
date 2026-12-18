@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { Activity, Bell, BookOpen, CircleAlert, ExternalLink, FlaskConical, LayoutDashboard, LogOut,
-  Menu, Moon, PanelLeftClose, PanelLeftOpen, Settings as SettingsIcon, Sun, X } from 'lucide-react'
+  Menu, PanelLeftClose, PanelLeftOpen, Settings as SettingsIcon, X } from 'lucide-react'
 import { api, session, useResource, type User } from './api'
 import { Dashboard } from './dashboard'
 import { MonitorDetails, MonitorForm, MonitorList, type Toast } from './monitors'
@@ -49,26 +49,11 @@ function Login({ onUser }: { onUser: (user: User) => void }) {
   </div></main>
 }
 
-function useTheme(preference: string) {
-  const [systemDark, setSystemDark] = useState(window.matchMedia('(prefers-color-scheme: dark)').matches)
-  useEffect(() => {
-    const media = window.matchMedia('(prefers-color-scheme: dark)')
-    const changed = (event: MediaQueryListEvent) => setSystemDark(event.matches)
-    media.addEventListener('change', changed)
-    return () => media.removeEventListener('change', changed)
-  }, [])
-  const theme = preference === 'system' ? (systemDark ? 'dark' : 'light') : preference
-  useEffect(() => { document.documentElement.dataset.theme = theme }, [theme])
-  return theme
-}
-
 function Workspace({ user, onUser, toast }: { user: User; onUser: (value: User | null) => void; toast: Toast }) {
   const [collapsed, setCollapsed] = useState(false)
   const [mobile, setMobile] = useState(false)
   const [creating, setCreating] = useState(false)
   const [issued, setIssued] = useState<{ id: string; url: string } | null>(null)
-  const [override, setOverride] = useState('')
-  const theme = useTheme(override || user.preferences.theme || 'dark')
   const path = useLocation().pathname
   const navigate = useNavigate()
   const page = nav.find((item) => path === item.path || (item.path !== '/' && path.startsWith(item.path + '/')))
@@ -101,10 +86,7 @@ function Workspace({ user, onUser, toast }: { user: User; onUser: (value: User |
           onClick={() => setCollapsed(!collapsed)}>{collapsed ? <PanelLeftOpen size={19}/> : <PanelLeftClose size={19}/>}</button>
         <button className="plain icon-btn mobile-toggle" aria-label="Open navigation" onClick={() => setMobile(true)}><Menu size={21}/></button>
         <span>Workspace</span><span className="slash">/</span><strong>{page?.label || 'Overview'}</strong></div>
-        <div className="actions"><button className="icon-btn plain" aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-          onClick={() => setOverride(theme === 'dark' ? 'light' : 'dark')}>
-          {theme === 'dark' ? <Sun size={18}/> : <Moon size={18}/>}</button>
-          <Link className="icon-btn plain" to="/notifications" aria-label="Notification center"><Bell size={18}/></Link></div>
+        <Link className="icon-btn plain" to="/notifications" aria-label="Notification center"><Bell size={18}/></Link>
       </div>
       <main className="content" id="main-content">
         {user.preferences.demo && <div className="banner"><FlaskConical size={17}/><strong>Demo mode</strong><span>Simulated services and alerts</span>
@@ -116,7 +98,7 @@ function Workspace({ user, onUser, toast }: { user: User; onUser: (value: User |
           <Route path="/incidents" element={<Incidents/>}/>
           <Route path="/incidents/:id" element={<IncidentDetails toast={toast}/>}/>
           <Route path="/notifications" element={<Notifications toast={toast}/>}/>
-          <Route path="/settings" element={<Settings user={user} update={(value) => { setOverride(''); onUser(value) }} toast={toast}/>}/>
+          <Route path="/settings" element={<Settings user={user} update={onUser} toast={toast}/>}/>
           <Route path="/docs" element={<Docs toast={toast}/>}/>
           <Route path="*" element={<Navigate to="/" replace/>}/>
         </Routes>

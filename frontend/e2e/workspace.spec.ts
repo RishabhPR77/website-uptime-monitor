@@ -12,9 +12,12 @@ async function register(page: Page) {
 }
 
 test('workspace pages, desktop and mobile, with a simulated incident', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' })
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
   await register(page)
+  await expect(page.locator('html')).toHaveCSS('color-scheme', 'light')
+  await expect(page.getByRole('button', { name: /switch to .* mode/i })).toHaveCount(0)
   await page.getByRole('link', { name: 'Settings', exact: true }).click()
   await page.getByRole('checkbox', { name: 'Enable demo mode' }).check()
   await page.getByRole('button', { name: 'Save settings' }).click()
@@ -72,8 +75,8 @@ test('workspace pages, desktop and mobile, with a simulated incident', async ({ 
   await page.getByRole('button', { name: 'Open navigation' }).click()
   await page.getByRole('link', { name: 'Settings', exact: true }).click()
   await expect(page.getByRole('heading', { name: 'Settings' })).toBeVisible()
-  await page.getByRole('button', { name: 'Switch to light mode' }).click()
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
+  await expect(page.getByRole('combobox', { name: 'Theme' })).toHaveCount(0)
+  await expect(page.locator('html')).toHaveCSS('color-scheme', 'light')
   expect(errors).toEqual([])
 })
 

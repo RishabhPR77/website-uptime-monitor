@@ -91,7 +91,7 @@ def profile(user, login):
         "id": user.id,
         "email": user.email,
         "slug": user.slug,
-        "preferences": user.preferences,
+        "preferences": {key: value for key, value in user.preferences.items() if key != "theme"},
         "csrf": login.csrf,
         "demo_enabled": settings.demo_enabled,
         "min_interval": settings.min_interval,

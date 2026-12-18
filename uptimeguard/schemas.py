@@ -110,7 +110,6 @@ class IncidentAction(BaseModel):
 class Preferences(BaseModel):
     name: str = Field("", max_length=100)
     timezone: str = Field("UTC", max_length=100)
-    theme: Literal["system", "dark", "light"] = "system"
     default_interval: int = Field(60, ge=5, le=604800)
     failure_threshold: int = Field(2, ge=1, le=10)
     notify: bool = True

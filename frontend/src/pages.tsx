@@ -115,7 +115,7 @@ export function Settings({ user, update, toast }: { user: User; update: (user: U
     setBusy(true); setError('')
     try {
       const preferences = await api<Preferences>('/settings', 'PUT', {
-        name: data.get('name'), timezone: data.get('timezone'), theme: data.get('theme'),
+        name: data.get('name'), timezone: data.get('timezone'),
         default_interval: Number(data.get('default_interval')), failure_threshold: Number(data.get('failure_threshold')),
         retention_days: Number(data.get('retention_days')), notify: data.has('notify'), demo: data.has('demo'),
       })
@@ -125,12 +125,10 @@ export function Settings({ user, update, toast }: { user: User; update: (user: U
   }
   return <><Head title="Settings" text="Configure your workspace, monitor defaults, and integrations."/>
     <form className="settings-form" onSubmit={save}>
-      <Panel title="Profile and appearance"><div className="form form-grid">
+      <Panel title="Profile"><div className="form form-grid">
         <label>Display name<input name="name" maxLength={100} defaultValue={prefs.name || ''}/></label>
         <label>Account email<input value={user.email} readOnly/></label>
         <label>Timezone<input name="timezone" defaultValue={prefs.timezone || 'UTC'} placeholder="Asia/Kolkata" required/></label>
-        <label>Theme<select name="theme" defaultValue={prefs.theme || 'dark'}><option value="dark">Dark</option>
-          <option value="light">Light</option><option value="system">System</option></select></label>
       </div></Panel>
       <Panel title="Monitoring defaults" description="These defaults apply when creating new monitors."><div className="form form-grid">
         <label>Default interval (s)<input type="number" name="default_interval" min={user.min_interval} max="604800"

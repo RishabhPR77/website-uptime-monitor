@@ -4,7 +4,7 @@ export type Period = '24h' | '7d' | '30d'
 export type ServiceStatus = 'healthy' | 'down' | 'paused' | 'degraded' | 'unknown'
 export type Kind = 'http' | 'api' | 'ssl' | 'keyword' | 'body' | 'heartbeat'
 export interface Preferences {
-  name: string; timezone: string; theme: 'dark' | 'light' | 'system'; demo: boolean
+  name: string; timezone: string; demo: boolean
   notify: boolean; retention_days: number; default_interval: number; failure_threshold: number
 }
 export interface User {
